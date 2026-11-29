@@ -1,4 +1,4 @@
-package locacaoVeiculos;
+package locacaoVeiculos.veiculo;
 
 public class Veiculo {
 
