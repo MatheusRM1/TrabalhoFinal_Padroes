@@ -10,7 +10,7 @@ import java.util.Observable;
 
 public class Reserva extends Observable {
 
-    private final Long id;
+    private final int id;
     private final Cliente cliente;
     private final Categoria categoria;
     private final LocalDate inicio;
@@ -20,7 +20,7 @@ public class Reserva extends Observable {
     private EstadoReserva estado;
 
     public Reserva(
-            Long id,
+            int id,
             Cliente cliente,
             Categoria categoria,
             LocalDate inicio,
@@ -31,7 +31,7 @@ public class Reserva extends Observable {
             throw new IllegalArgumentException("Periodo de reserva invalido.");
         }
         if (estrategiaTarifa == null) {
-            throw new IllegalArgumentException("Estrategia de tarifa é obrigatoria.");
+            throw new IllegalArgumentException("Tarifa é obrigatoria.");
         }
 
         this.id = id;
@@ -53,7 +53,7 @@ public class Reserva extends Observable {
     }
 
     public final double calcularEstimativa() {
-        long diarias = Math.max(1L, ChronoUnit.DAYS.between(inicio, fim));
+        long diarias = Math.max(1, ChronoUnit.DAYS.between(inicio, fim));
         this.valorEstimado = estrategiaTarifa.calcular(diarias, categoria.getValorDiariaBase());
         return this.valorEstimado;
     }
@@ -63,8 +63,8 @@ public class Reserva extends Observable {
             return false;
         }
         notificarObservadores(
-                String.format("Reserva #%d confirmada para %s a %s (estimativa: R$ %.2f).",
-                        id, inicio, fim, valorEstimado)
+                "Reserva #" + id + " confirmada para " + inicio + " a " + fim
+                        + " (estimativa: R$ " + valorEstimado + ")."
         );
         return true;
     }
@@ -73,7 +73,7 @@ public class Reserva extends Observable {
         if (!estado.cancelar(this)) {
             return false;
         }
-        notificarObservadores(String.format("Reserva #%d cancelada.", id));
+        notificarObservadores("Reserva #" + id + " cancelada.");
         return true;
     }
 
@@ -85,7 +85,7 @@ public class Reserva extends Observable {
         this.estado = novoEstado;
     }
 
-    public Long getId() {
+    public int getId() {
         return id;
     }
 

@@ -2,17 +2,17 @@ package locacaoVeiculos.veiculo;
 
 public class Categoria {
 
-    private final Long id;
+    private final int id;
     private final String nome;
     private final double valorDiariaBase;
 
-    public Categoria(Long id, String nome, double valorDiariaBase) {
+    public Categoria(int id, String nome, double valorDiariaBase) {
         this.id = id;
         this.nome = nome;
         this.valorDiariaBase = valorDiariaBase;
     }
 
-    public Long getId() {
+    public int getId() {
         return id;
     }
 
