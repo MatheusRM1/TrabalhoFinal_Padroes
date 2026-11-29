@@ -41,7 +41,7 @@ public abstract class Contrato {
     protected abstract String gerarClausulasEspecificas();
 
     protected String montarRodape() {
-        return "Valor : R$ " + valor + " | Status inicial: " + locacao.getEstado().getNome();
+        return "Valor : R$ " + valor + " | Status : " + locacao.getEstado().getNome();
     }
 
     public String getNumero() {

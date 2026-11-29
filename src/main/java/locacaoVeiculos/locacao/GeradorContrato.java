@@ -12,7 +12,7 @@ public class GeradorContrato {
             throw new IllegalArgumentException("Contrato inexistente");
         }
         if (!(objeto instanceof Contrato)) {
-            throw new IllegalArgumentException("Contrato inválido");
+            throw new IllegalArgumentException("Contrato invalido");
         }
         return (Contrato) objeto;
     }

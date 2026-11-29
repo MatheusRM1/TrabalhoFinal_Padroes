@@ -5,14 +5,12 @@ import java.util.Observer;
 
 public class Cliente implements Observer {
 
-    private final int id;
     private final String nome;
     private final String documento;
     private final String email;
     private String ultimaNotificacao;
 
-    public Cliente(int id, String nome, String documento, String email) {
-        this.id = id;
+    public Cliente(String nome, String documento, String email) {
         this.nome = nome;
         this.documento = documento;
         this.email = email;
@@ -26,10 +24,6 @@ public class Cliente implements Observer {
 
     public String getUltimaNotificacao() {
         return ultimaNotificacao;
-    }
-
-    public int getId() {
-        return id;
     }
 
     public String getNome() {

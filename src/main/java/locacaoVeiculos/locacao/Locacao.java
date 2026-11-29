@@ -10,7 +10,6 @@ import java.util.Observable;
 public class Locacao extends Observable {
 
     private static final double multaDiaria = 1.20;
-    private final int id;
     private final Reserva reserva;
     private final Veiculo veiculo;
     private final LocalDate dataRetirada;
@@ -21,8 +20,7 @@ public class Locacao extends Observable {
     private Contrato contrato;
     private EstadoLocacao estado;
 
-    public Locacao(int id, Reserva reserva, Veiculo veiculo, LocalDate dataRetirada) {
-        this.id = id;
+    public Locacao(Reserva reserva, Veiculo veiculo, LocalDate dataRetirada) {
         this.reserva = reserva;
         this.veiculo = veiculo;
         this.dataRetirada = dataRetirada;
@@ -43,7 +41,7 @@ public class Locacao extends Observable {
     public void atribuirContrato(Contrato contrato) {
         this.contrato = contrato;
         notificarObservadores(
-                "Locação #" + id + " iniciada com veículo " + veiculo.getModelo()
+                "Locação iniciada com veículo " + veiculo.getModelo()
                         + " (" + veiculo.getPlaca() + "). Contrato " + contrato.getNumero() + " emitido."
         );
     }
@@ -53,7 +51,7 @@ public class Locacao extends Observable {
             return false;
         }
         notificarObservadores(
-                "Locação #" + id + " encerrada em " + dataDevolucao + ". Valor final: R$ " + valorFinal + "."
+                "Locação encerrada em " + dataDevolucao + ". Valor final: R$ " + valorFinal + "."
         );
         return true;
     }
@@ -73,16 +71,12 @@ public class Locacao extends Observable {
         }
         
         notificarObservadores(
-                "Locação #" + id + " devolvida com atraso de " + diasAtraso + " dias."
+                "Locação devolvida com atraso de " + diasAtraso + " dias."
         );
     }
 
     void definirEstado(EstadoLocacao novoEstado) {
         this.estado = novoEstado;
-    }
-
-    public int getId() {
-        return id;
     }
 
     public Reserva getReserva() {

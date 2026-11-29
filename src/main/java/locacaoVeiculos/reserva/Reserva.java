@@ -10,7 +10,6 @@ import java.util.Observable;
 
 public class Reserva extends Observable {
 
-    private final int id;
     private final Cliente cliente;
     private final Categoria categoria;
     private final LocalDate inicio;
@@ -20,7 +19,6 @@ public class Reserva extends Observable {
     private EstadoReserva estado;
 
     public Reserva(
-            int id,
             Cliente cliente,
             Categoria categoria,
             LocalDate inicio,
@@ -34,7 +32,6 @@ public class Reserva extends Observable {
             throw new IllegalArgumentException("Tarifa é obrigatoria.");
         }
 
-        this.id = id;
         this.cliente = cliente;
         this.categoria = categoria;
         this.inicio = inicio;
@@ -63,7 +60,7 @@ public class Reserva extends Observable {
             return false;
         }
         notificarObservadores(
-                "Reserva #" + id + " confirmada para " + inicio + " a " + fim
+                "Reserva confirmada para " + inicio + " a " + fim
                         + " (estimativa: R$ " + valorEstimado + ")."
         );
         return true;
@@ -73,7 +70,7 @@ public class Reserva extends Observable {
         if (!estado.cancelar(this)) {
             return false;
         }
-        notificarObservadores("Reserva #" + id + " cancelada.");
+        notificarObservadores("Reserva cancelada.");
         return true;
     }
 
@@ -83,10 +80,6 @@ public class Reserva extends Observable {
 
     void definirEstado(EstadoReserva novoEstado) {
         this.estado = novoEstado;
-    }
-
-    public int getId() {
-        return id;
     }
 
     public Cliente getCliente() {
