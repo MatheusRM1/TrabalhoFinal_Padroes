@@ -1,7 +1,11 @@
 package locacaoVeiculos.app;
 
 import locacaoVeiculos.veiculo.Categoria;
-import locacaoVeiculos.cliente.Cliente;
+import locacaoVeiculos.pessoas.Aprovador;
+import locacaoVeiculos.pessoas.AtendenteBalcao;
+import locacaoVeiculos.pessoas.GerenteRegional;
+import locacaoVeiculos.pessoas.SupervisorAgencia;
+import locacaoVeiculos.pessoas.Cliente;
 import locacaoVeiculos.veiculo.Veiculo;
 import locacaoVeiculos.financeiro.CalculoTarifa;
 import locacaoVeiculos.locacao.Contrato;
@@ -56,6 +60,16 @@ public class App {
             throw new IllegalArgumentException("Reserva é obrigatória.");
         }
         return reserva.confirmar();
+    }
+
+    public String aprovarReserva(Reserva reserva) {
+        if (reserva == null) {
+            throw new IllegalArgumentException("Reserva é obrigatória.");
+        }
+        Aprovador gerente = new GerenteRegional(null);
+        Aprovador supervisor = new SupervisorAgencia(gerente);
+        Aprovador atendente = new AtendenteBalcao(supervisor);
+        return atendente.aprovarReserva(reserva);
     }
 
     public boolean cancelarReserva(Reserva reserva) {

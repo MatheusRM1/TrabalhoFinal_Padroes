@@ -1,7 +1,7 @@
 package locacaoVeiculos.reserva;
 
 import locacaoVeiculos.veiculo.Categoria;
-import locacaoVeiculos.cliente.Cliente;
+import locacaoVeiculos.pessoas.Cliente;
 import locacaoVeiculos.financeiro.CalculoTarifa;
 
 import java.time.LocalDate;
