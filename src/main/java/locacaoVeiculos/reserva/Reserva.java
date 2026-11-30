@@ -1,11 +1,13 @@
 package locacaoVeiculos.reserva;
 
 import locacaoVeiculos.veiculo.Categoria;
-import locacaoVeiculos.pessoas.Cliente;
+import locacaoVeiculos.cliente.Cliente;
 import locacaoVeiculos.financeiro.CalculoTarifa;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Observable;
 
 public class Reserva extends Observable {
@@ -17,6 +19,7 @@ public class Reserva extends Observable {
     private final CalculoTarifa estrategiaTarifa;
     private double valorEstimado;
     private EstadoReserva estado;
+    private final List<EstadoReserva> memento = new ArrayList<>();
 
     public Reserva(
             Cliente cliente,
@@ -37,7 +40,7 @@ public class Reserva extends Observable {
         this.inicio = inicio;
         this.fim = fim;
         this.estrategiaTarifa = estrategiaTarifa;
-        this.estado = ReservaPendente.getInstance();
+        definirEstado(ReservaPendente.getInstance());
         this.valorEstimado = calcularEstimativa();
         if (cliente != null) {
             this.addObserver(cliente);
@@ -80,6 +83,18 @@ public class Reserva extends Observable {
 
     void definirEstado(EstadoReserva novoEstado) {
         this.estado = novoEstado;
+        this.memento.add(this.estado);
+    }
+
+    public void restauraEstado(int indice) {
+        if (indice < 0 || indice > this.memento.size() - 1) {
+            throw new IllegalArgumentException("Índice inválido");
+        }
+        this.estado = this.memento.get(indice);
+    }
+
+    public List<EstadoReserva> getEstados() {
+        return this.memento;
     }
 
     public Cliente getCliente() {

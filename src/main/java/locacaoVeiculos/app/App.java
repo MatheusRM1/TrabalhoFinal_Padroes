@@ -1,17 +1,15 @@
 package locacaoVeiculos.app;
 
 import locacaoVeiculos.veiculo.Categoria;
-import locacaoVeiculos.pessoas.Aprovador;
-import locacaoVeiculos.pessoas.AtendenteBalcao;
-import locacaoVeiculos.pessoas.GerenteRegional;
-import locacaoVeiculos.pessoas.SupervisorAgencia;
-import locacaoVeiculos.pessoas.Cliente;
+import locacaoVeiculos.veiculo.CategoriaFactory;
+import locacaoVeiculos.cliente.Cliente;
 import locacaoVeiculos.veiculo.Veiculo;
 import locacaoVeiculos.financeiro.CalculoTarifa;
 import locacaoVeiculos.locacao.Contrato;
 import locacaoVeiculos.locacao.GeradorContrato;
 import locacaoVeiculos.locacao.Locacao;
 import locacaoVeiculos.reserva.Reserva;
+import locacaoVeiculos.reserva.ReservaBuilder;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -32,8 +30,10 @@ public class App {
     }
 
     public Categoria cadastrarCategoria(String nome, double valorDiariaBase) {
-        Categoria categoria = new Categoria(nome, valorDiariaBase);
-        categorias.add(categoria);
+        Categoria categoria = CategoriaFactory.getCategoria(nome, valorDiariaBase);
+        if (!categorias.contains(categoria)) {
+            categorias.add(categoria);
+        }
         return categoria;
     }
 
@@ -50,7 +50,13 @@ public class App {
             LocalDate fim,
             CalculoTarifa estrategiaTarifa
     ) {
-        Reserva reserva = new Reserva(cliente, categoria, inicio, fim, estrategiaTarifa);
+        Reserva reserva = new ReservaBuilder()
+                .setCliente(cliente)
+                .setCategoria(categoria)
+                .setInicio(inicio)
+                .setFim(fim)
+                .setEstrategiaTarifa(estrategiaTarifa)
+                .build();
         reservas.add(reserva);
         return reserva;
     }
@@ -60,16 +66,6 @@ public class App {
             throw new IllegalArgumentException("Reserva é obrigatória.");
         }
         return reserva.confirmar();
-    }
-
-    public String aprovarReserva(Reserva reserva) {
-        if (reserva == null) {
-            throw new IllegalArgumentException("Reserva é obrigatória.");
-        }
-        Aprovador gerente = new GerenteRegional(null);
-        Aprovador supervisor = new SupervisorAgencia(gerente);
-        Aprovador atendente = new AtendenteBalcao(supervisor);
-        return atendente.aprovarReserva(reserva);
     }
 
     public boolean cancelarReserva(Reserva reserva) {

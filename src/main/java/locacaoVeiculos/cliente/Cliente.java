@@ -1,4 +1,4 @@
-package locacaoVeiculos.pessoas;
+package locacaoVeiculos.cliente;
 
 import java.util.Observable;
 import java.util.Observer;
