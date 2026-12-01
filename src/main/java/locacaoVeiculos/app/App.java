@@ -82,7 +82,7 @@ public class App {
         if (!reserva.podeGerarLocacao()) {
             throw new IllegalStateException("A reserva precisa estar confirmada para realizar a retirada.");
         }
-        if (tipoContrato == null || tipoContrato.isBlank()) {
+        if (tipoContrato == null) {
             throw new IllegalArgumentException("Tipo de contrato é obrigatório.");
         }
 

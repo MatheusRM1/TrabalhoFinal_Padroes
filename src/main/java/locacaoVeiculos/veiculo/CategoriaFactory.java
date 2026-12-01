@@ -19,4 +19,8 @@ public class CategoriaFactory {
     public static int getTotalCategorias() {
         return categorias.size();
     }
+
+    public static void limpar() {
+        categorias.clear();
+    }
 }

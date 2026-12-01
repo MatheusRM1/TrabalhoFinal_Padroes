@@ -15,6 +15,6 @@ public abstract class TarifaDecorator implements CalculoTarifa {
 
     @Override
     public double calcular(long diarias, double valorDiariaBase) {
-        return tarifa.calcular(diarias, valorDiariaBase) + getValorDiarioAdicional();
+        return tarifa.calcular(diarias, valorDiariaBase) + (diarias * getValorDiarioAdicional());
     }
 }

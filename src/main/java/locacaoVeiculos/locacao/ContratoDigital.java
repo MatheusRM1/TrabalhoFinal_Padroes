@@ -2,7 +2,7 @@ package locacaoVeiculos.locacao;
 
 public class ContratoDigital extends Contrato {
 
-    private String canalEnvio = "E-mail";
+    private String canalEnvio = "Email";
 
     public ContratoDigital() {
     }
